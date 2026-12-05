@@ -462,7 +462,7 @@ figure out together whether the program is the right one for you.</p>
       <div class="field">
         <label>How long have you been involved in the markets?</label>
         <select name="esperienza">
-          <option value="">Seleziona…</option>
+          <option value="">Select…</option>
           <option>Less than 1 year</option>
           <option>1–3 years</option>
           <option>3–5 years</option>
@@ -482,8 +482,8 @@ figure out together whether the program is the right one for you.</p>
 
       <div class="field">
         <label>What is your preferred trading style?</label>
-        <select name="capitale">
-          <option value="">Seleziona…</option>
+        <select name="stile">
+          <option value="">Select…</option>
           <option>Scalping</option>
           <option>Intraday</option>
           <option>Swing</option>
@@ -493,8 +493,8 @@ figure out together whether the program is the right one for you.</p>
       </div>
        <div class="field">
         <label>What is your budget for your training?</label>
-        <select name="€">
-          <option value="">Seleziona…</option>
+        <select name="budget">
+          <option value="">Select…</option>
           <option>€500</option>
           <option>€500 - €1,000</option>
           <option>€1,000 - €3,000</option>
@@ -576,11 +576,14 @@ figure out together whether the program is the right one for you.</p>
     var form=this;
     if(!form.checkValidity()){form.reportValidity();return;}
     var fd=new FormData(form);
+    // NOTE: the keys below are the ones the Apps Script writes into the sheet columns.
+    // "capitale" -> column G (trading style), "ore" -> column H (budget).
+    // The page no longer asks for the €100 deposit, so "caparra" is sent empty.
     var payload={
       nome:fd.get('nome')||'', email:fd.get('email')||'', contatto:fd.get('contatto')||'',
-      esperienza:fd.get('esperienza')||'', profilo:fd.get('profilo')||'', capitale:fd.get('capitale')||'',
-      ore:fd.get('ore')||'', obiettivo:fd.get('obiettivo')||'', ostacolo:fd.get('ostacolo')||'',
-      perche:fd.get('perche')||'', caparra:fd.get('caparra')?'Yes':'No'
+      esperienza:fd.get('esperienza')||'', profilo:fd.get('profilo')||'', capitale:fd.get('stile')||'',
+      ore:fd.get('budget')||'', obiettivo:fd.get('obiettivo')||'', ostacolo:fd.get('ostacolo')||'',
+      perche:fd.get('perche')||'', caparra:''
     };
     function done(){form.style.display='none';var d=document.getElementById('formDone');d.classList.add('show');d.scrollIntoView({behavior:'smooth',block:'center'});}
     if(ENDPOINT){
